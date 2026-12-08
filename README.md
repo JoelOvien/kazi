@@ -38,6 +38,28 @@ pnpm start             # builds the dashboard and serves it at http://localhost:
 When I'm working on it I use `pnpm dev` instead, which runs the API on port 4600 with
 restart-on-change and the Vite dev server on 4601.
 
+### With Docker
+
+If you'd rather not install Node, pnpm and Chrome, run it in Docker instead:
+
+```sh
+cp .env.example .env   # set KAZI_PROVIDER and your API key
+docker compose up -d --build
+```
+
+The dashboard is at http://localhost:4600, and only your own machine can reach it. Your
+database lives in `data/` and your source resumes go in `docs/`, the same folders a normal
+install uses, so you can switch between the two.
+
+A few differences from running it directly:
+
+- `claude-code` isn't available in the container, so use `anthropic` or `openai`. The
+  image defaults to `anthropic`.
+- The Applier's browser runs headless (Playwright's Chromium), so you can't watch it fill
+  in a form. Jobs it can't finish still land in Needs you as usual.
+- On Linux, the container runs as uid 1000. If `data/` or `docs/` belong to another user,
+  `chown` them first.
+
 One thing that might surprise you: `pnpm install` points git at `.githooks/`, and the
 `pre-push` hook there refuses direct pushes to `main`. Push a branch and open a pull request.
 

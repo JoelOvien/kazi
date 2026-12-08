@@ -34,6 +34,6 @@ recoverInterrupted();
 startScheduler();
 
 const port = Number(process.env.PORT) || 4600;
-serve({ fetch: app.fetch, port, hostname: '127.0.0.1' }, () => {
+serve({ fetch: app.fetch, port, hostname: process.env.KAZI_HOST || '127.0.0.1' }, () => {
   console.log(`Kazi is running at http://localhost:${port}`);
 });

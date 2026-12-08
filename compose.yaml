@@ -1,0 +1,14 @@
+services:
+  kazi:
+    build: .
+    image: kazi
+    ports:
+      - "127.0.0.1:4600:4600"
+    env_file:
+      - path: .env
+        required: false
+    volumes:
+      - ./data:/kazi/data
+      - ./docs:/kazi/docs
+    shm_size: 1gb
+    restart: unless-stopped
