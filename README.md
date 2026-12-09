@@ -47,6 +47,13 @@ cp .env.example .env   # set KAZI_PROVIDER and your API key
 docker compose up -d --build
 ```
 
+Each release also publishes a prebuilt image (amd64 and arm64), so you can skip the build:
+
+```sh
+docker run -d --name kazi -p 127.0.0.1:4600:4600 --shm-size 1g --env-file .env \
+  -v "$PWD/data:/kazi/data" -v "$PWD/docs:/kazi/docs" ghcr.io/joelovien/kazi:latest
+```
+
 The dashboard is at http://localhost:4600, and only your own machine can reach it. Your
 database lives in `data/` and your source resumes go in `docs/`, the same folders a normal
 install uses, so you can switch between the two.
